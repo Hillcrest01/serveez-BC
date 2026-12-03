@@ -59,4 +59,37 @@ table 50123 "SD Delivery Pricing"
         {
         }
     }
+
+    trigger OnInsert()
+    var
+        pricing: Record "SD Delivery Pricing";
+        NextNumber: Integer;
+        ExistingNo: Code[20];
+    begin
+        if pricing.FindLast() then begin
+            ExistingNo := pricing."Pricing No.";
+            if Evaluate(
+               NextNumber,
+               CopyStr(ExistingNo, 7))
+           then
+                NextNumber += 1
+            else
+                NextNumber := 1;
+        end
+        else
+            NextNumber := 1;
+        Rec."Pricing No." := 'PRICE-' +
+            Format(
+                NextNumber,
+                6,
+                '<Integer,6><Filler Character,0>');
+
+        Rec."Created At" := CurrentDateTime();
+        Rec."Modified At" := CurrentDateTime();
+    end;
+
+    trigger OnModify()
+    begin
+        Rec."Modified At" := CurrentDateTime();
+    end;
 }

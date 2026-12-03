@@ -174,10 +174,10 @@ codeunit 50103 "SD Delivery Management"
                 'Delivery person %1 is not active.',
                 DeliveryPersonNo);
 
-        if not DeliveryPerson.Available then
-            Error(
-                'Delivery person %1 is not available.',
-                DeliveryPersonNo);
+        // if not DeliveryPerson.Available then
+        //     Error(
+        //         'Delivery person %1 is not available.',
+        //         DeliveryPersonNo);
 
         Delivery."Delivery Person No." := DeliveryPersonNo;
         Delivery.Status := Delivery.Status::Assigned;

@@ -52,6 +52,11 @@ page 50105 "Serveez Role Center"
                     ApplicationArea = All;
                     RunObject = page "SD Product List";
                 }
+                action("Delivery Pricing List")
+                {
+                    ApplicationArea = All;
+                    RunObject = page "SD Delivery Pricing List";
+                }
 
             }
 
@@ -254,7 +259,7 @@ page 50105 "Serveez Role Center"
                     ApplicationArea = All;
                     RunObject = page "SD Payment Refund List";
                 }
-                action("Delivery Pricing")
+                action("Active Delivery List")
                 {
                     ApplicationArea = All;
                     RunObject = page "SD Delivery List";

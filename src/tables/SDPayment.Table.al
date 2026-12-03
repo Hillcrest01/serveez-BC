@@ -96,4 +96,37 @@ table 50116 "SD Payment"
         {
         }
     }
+
+    trigger OnInsert()
+    var
+        pmt: Record "SD Payment";
+        NextNumber: Integer;
+        ExistingNo: Code[20];
+    begin
+        if pmt.FindLast() then begin
+            ExistingNo := pmt."Payment No.";
+            if Evaluate(
+              NextNumber,
+              CopyStr(ExistingNo, 7))
+          then
+                NextNumber += 1
+            else
+                NextNumber := 1;
+        end
+        else
+            NextNumber := 1;
+        Rec."Payment No." := 'PAY-' +
+            Format(
+                NextNumber,
+                6,
+                '<Integer,6><Filler Character,0>');
+
+        Rec."Created At" := CurrentDateTime();
+        Rec."Modified At" := CurrentDateTime();
+    end;
+
+    trigger OnModify()
+    begin
+        Rec."Modified At" := CurrentDateTime();
+    end;
 }

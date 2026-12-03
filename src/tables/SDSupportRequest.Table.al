@@ -111,4 +111,28 @@ table 50119 "SD Support Request"
         {
         }
     }
+    trigger OnInsert()
+    var
+        SupportRequest: Record "SD Support Request";
+        NextNumber: Integer;
+        ExistingNo: Code[20];
+    begin
+        if SupportRequest.FindLast() then begin
+            ExistingNo := SupportRequest."Support No.";
+
+            if Evaluate(NextNumber, CopyStr(ExistingNo, 5)) then
+                NextNumber += 1
+            else
+                NextNumber := 1;
+        end
+        else
+            NextNumber := 1;
+
+        Rec."Support No." :=
+            'SUP-' +
+            Format(
+                NextNumber,
+                6,
+                '<Integer,6><Filler Character,0>');
+    end;
 }

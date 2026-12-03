@@ -66,8 +66,40 @@ table 50115 "SD Delivery Person"
         {
         }
 
-        key(Available; Available)
-        {
-        }
+        // key(Available; Available)
+        // {
+        // }
     }
+    trigger OnInsert()
+    var
+        dp: Record "SD Delivery Person";
+        NextNumber: Integer;
+        ExistingNo: Code[20];
+    begin
+        if dp.FindLast() then begin
+            ExistingNo := dp."Delivery Person No.";
+            if Evaluate(
+              NextNumber,
+              CopyStr(ExistingNo, 7))
+          then
+                NextNumber += 1
+            else
+                NextNumber := 1;
+        end
+        else
+            NextNumber := 1;
+        Rec."Delivery Person No." := 'DP-' +
+            Format(
+                NextNumber,
+                6,
+                '<Integer,6><Filler Character,0>');
+
+        Rec."Created At" := CurrentDateTime();
+        Rec."Modified At" := CurrentDateTime();
+    end;
+
+    trigger OnModify()
+    begin
+        Rec."Modified At" := CurrentDateTime();
+    end;
 }
